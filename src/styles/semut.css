@@ -1,0 +1,181 @@
+/* =========================================================
+   SEMUT MERAH — Design Master v1
+   Editorial · bold · lapang. Satu sumber token & komponen.
+   ========================================================= */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  /* Warna — brand */
+  --red-500:#C4342D;   /* merah brand (versi aksesibel, kontras ≥4.5) */
+  --red-logo:#D9433D;  /* merah logo asli: hanya dekoratif */
+  --red-700:#A82E2A;   /* hover / teks merah di atas putih kecil */
+  --red-300:#FF8A80;   /* aksen merah di atas latar gelap */
+  --red-50:#FBE9E7;
+
+  /* Warna — netral hangat */
+  --ink-900:#17130F;   /* teks utama, blok gelap */
+  --ink-700:#4A433D;   /* teks isi */
+  --ink-500:#6E665E;   /* label, meta */
+  --line:#DCD3C7;      /* garis tipis */
+  --sand:#F1EAE0;      /* blok sekunder, chip */
+  --paper:#FBF8F3;     /* latar halaman */
+  --white:#FFFFFF;
+
+  /* Tipografi */
+  --font-display:'Fraunces Variable', Georgia, serif;
+  --font-body:'Inter Tight Variable', 'Helvetica Neue', sans-serif;
+
+  --fs-hero:clamp(3.2rem, 8.5vw, 7.5rem);
+  --fs-h1:clamp(2.6rem, 5.5vw, 4.5rem);
+  --fs-h2:clamp(2rem, 3.6vw, 3rem);
+  --fs-h3:clamp(1.4rem, 2vw, 1.75rem);
+  --fs-h4:1.2rem;
+  --fs-lede:clamp(1.15rem, 1.5vw, 1.35rem);
+  --fs-body:1rem;
+  --fs-small:.875rem;
+  --fs-label:.72rem;
+
+  /* Spasi (kelipatan 4px) */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+  --s-7:48px; --s-8:64px; --s-9:96px; --s-10:144px;
+
+  /* Layout */
+  --container:1200px;
+  --gutter:clamp(20px, 4vw, 48px);
+  --radius-0:0;          /* foto & kartu: sudut tegas */
+  --radius-pill:999px;   /* tombol & chip */
+
+  /* Garis */
+  --rule-strong:1.5px solid var(--ink-900);
+  --rule-soft:1px solid var(--line);
+
+  /* Gerak */
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --dur:.6s;
+}
+
+/* ---------- 2. BASE ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:var(--fs-body);line-height:1.6;color:var(--ink-900);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--s-8)}
+.section--tight{padding-block:var(--s-7)}
+@media (min-width:768px){.section{padding-block:var(--s-9)}.section--tight{padding-block:var(--s-8)}}
+@media (min-width:1024px){.section{padding-block:var(--s-10)}.section--tight{padding-block:var(--s-9)}}
+
+/* ---------- 3. TIPOGRAFI ---------- */
+.t-hero,.t-h1,.t-h2,.t-h3,.t-h4{font-family:var(--font-display);font-variation-settings:"opsz" 144;letter-spacing:-.025em;line-height:1}
+.t-hero{font-size:var(--fs-hero);font-weight:900;line-height:.9;letter-spacing:-.04em}
+.t-hero em{font-weight:300;font-style:italic;color:var(--red-500);letter-spacing:-.03em}
+.t-h1{font-size:var(--fs-h1);font-weight:900}
+.t-h2{font-size:var(--fs-h2);font-weight:700;line-height:1.05}
+.t-h3{font-size:var(--fs-h3);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.t-h4{font-size:var(--fs-h4);font-weight:700;line-height:1.2;letter-spacing:-.005em}
+.t-lede{font-family:var(--font-display);font-weight:300;font-size:var(--fs-lede);line-height:1.5;color:var(--ink-700);font-variation-settings:"opsz" 24}
+.t-body{color:var(--ink-700)}
+.t-small{font-size:var(--fs-small);color:var(--ink-700)}
+.t-label{font-size:var(--fs-label);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-500)}
+.t-num{font-family:var(--font-display);font-style:italic;font-weight:300;color:var(--red-500)}
+.t-price{font-family:var(--font-display);font-weight:900;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+
+/* Eyebrow: penanda section — garis merah + label */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:var(--fs-label);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red-500)}
+.eyebrow::before{content:"";width:32px;height:1.5px;background:currentColor}
+.on-dark .eyebrow{color:var(--red-300)}
+
+/* ---------- 4. KOMPONEN ---------- */
+/* Tombol */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-body);font-weight:700;font-size:.9rem;letter-spacing:.02em;padding:14px 26px;border-radius:var(--radius-pill);border:1.5px solid transparent;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn .arrow{transition:transform .25s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn--primary{background:var(--red-500);color:var(--white)}
+.btn--primary:hover{background:var(--red-700)}
+.btn--dark{background:var(--ink-900);color:var(--paper)}
+.btn--dark:hover{background:#000}
+.btn--ghost{border-color:var(--ink-900);color:var(--ink-900)}
+.btn--ghost:hover{background:var(--ink-900);color:var(--paper)}
+.btn--light{background:var(--white);color:var(--red-700)}
+.btn--light .dot{width:8px;height:8px;border-radius:50%;background:var(--red-500)}
+.link{font-weight:600;border-bottom:1.5px solid var(--red-500);padding-bottom:2px;transition:color .2s}
+.link:hover{color:var(--red-500)}
+
+/* Chip */
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:6px 14px;border-radius:var(--radius-pill);background:var(--sand)}
+.chip--outline{background:transparent;border:1px dashed var(--ink-500);color:var(--ink-700);font-weight:500}
+.chip--dark{background:transparent;border:1px solid #5a524a;color:#F3ECE2;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
+
+/* Badge foto */
+.badge{position:absolute;left:0;top:0;background:var(--red-500);color:var(--white);font-family:var(--font-display);font-style:italic;font-size:.95rem;padding:8px 16px}
+
+/* Foto */
+.photo{position:relative;overflow:hidden;background:var(--sand)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photo:hover img{transform:scale(1.04)}
+
+/* Stat */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:var(--rule-strong)}
+.stat{padding-top:var(--s-4)}
+.stat b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;letter-spacing:-.02em}
+.stat span{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-700)}
+
+/* Kartu aktivitas */
+.card-act .photo{aspect-ratio:4/3}
+.card-act .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--s-4);padding-bottom:var(--s-2);border-bottom:var(--rule-strong)}
+.card-act .meta .t-num{font-size:1.25rem}
+.card-act h4{margin-top:var(--s-3)}
+.card-act .price{margin-top:var(--s-2);font-size:1.6rem}
+.card-act .price small{font-family:var(--font-body);font-weight:500;font-size:.75rem;color:var(--ink-500);letter-spacing:.02em}
+
+/* Kartu venue / opsi */
+.card-venue .photo{aspect-ratio:16/10}
+.card-venue h3{margin-top:var(--s-5)}
+.card-venue .loc{margin-top:var(--s-1)}
+.card-venue .price-block{margin-top:var(--s-5);padding-top:var(--s-3);border-top:var(--rule-strong)}
+.card-venue .price-block .t-price{font-size:clamp(2.2rem,4vw,3rem);line-height:1.05}
+.card-venue .price-block sup{font-size:.4em;font-weight:500;vertical-align:top;position:relative;top:.5em;margin-right:4px;letter-spacing:0}
+.lines{width:100%;border-collapse:collapse;margin-top:var(--s-3);font-size:.9rem}
+.lines td{padding:10px 0;border-bottom:var(--rule-soft)}
+.lines td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lines td small{display:block;color:var(--ink-500);font-size:.78rem}
+.lines tr.sub td{border-bottom:none;border-top:var(--rule-strong);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-4)}
+
+/* Catatan */
+.note{padding-left:14px;border-left:2px solid var(--red-500);font-size:.9rem;color:var(--ink-700)}
+
+/* Daftar bernomor */
+.list-num{list-style:none;counter-reset:n;border-top:var(--rule-strong)}
+.list-num li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;padding:16px 0;border-bottom:var(--rule-soft);color:var(--ink-700)}
+.list-num li::before{content:counter(n,decimal-leading-zero);font-family:var(--font-display);font-style:italic;color:var(--red-500);font-size:1.1rem}
+.list-num li strong{display:block;color:var(--ink-900);font-weight:600}
+
+/* Blok */
+.block-dark{background:var(--ink-900);color:var(--paper)}
+.block-dark .t-body,.block-dark .t-small{color:#D9D1C6}
+.block-red{background:var(--red-500);color:var(--white)}
+.block-red .t-body{color:#FFE6E3}
+.block-sand{background:var(--sand)}
+.arrow-list{list-style:none}
+.arrow-list li{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.35);font-size:.95rem}
+.arrow-list li::before{content:"→";opacity:.8}
+
+/* Navigasi */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.97);border-bottom:var(--rule-soft)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:60px}
+@media (min-width:1024px){.nav .container{height:76px}}
+.nav img{height:30px;width:auto}
+.nav ul{display:none;gap:36px;list-style:none;font-size:.9rem;font-weight:500}
+@media (min-width:1024px){.nav ul{display:flex}}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1.5px;background:var(--red-500);transition:width .3s var(--ease)}
+.nav ul a:hover::after{width:100%}
+
+/* Footer */
+.footer{background:var(--ink-900);color:#D9D1C6;padding-block:var(--s-9) var(--s-6)}
+.footer .t-label{color:#8C847C}
+
+/* Gerak & responsif: lihat site.css (mobile-first) */

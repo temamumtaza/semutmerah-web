@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { rupiah, waLink } from '../../data/site';
+import { breadcrumbs, faqPage, service } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs');
+  return programs.map((p) => ({ params: { slug: p.id }, props: { entry: p } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const acts = await getEntries(d.activities);
+const others = (await getCollection('programs')).filter((p) => p.id !== entry.id).sort((a, b) => a.data.order - b.data.order);
+const url = `/program/${entry.id}`;
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Program', url: '/program' }, { name: d.label, url }];
+const waText = `Halo Semut Merah, saya ingin bertanya tentang program ${d.label.toLowerCase()}.`;
+const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.description, url, price: d.priceFrom }), ...(d.faq.length ? [faqPage(d.faq)] : [])];
+---
+<Base title={d.seoTitle} description={d.description} image={d.image} schema={schema} waText={waText}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div>
+          <div class="eyebrow rise d1" style="margin-top:var(--s-6)">Program · {d.label}</div>
+          <h1 class="t-h1 rise d2">{d.title}</h1>
+        </div>
+        <div class="rise d3">
+          <p class="t-lede">{d.lede}</p>
+          <div class="price-hero" style="margin-top:var(--s-5)">
+            <div class="t-label">{d.priceLabel}</div>
+            <div class="t-price">{rupiah(d.priceFrom)}<small>/ {d.priceUnit}</small></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn--primary" href={waLink(waText)} data-label="program-hero">Konsultasi via WhatsApp <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="/rencanakan">Isi form kegiatan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container page-hero rise d4"><div class="photo"><Image src={d.image} alt={d.imageAlt} widths={[640, 960, 1280]} sizes="(max-width:1200px) 100vw, 1200px" loading="eager" fetchpriority="high" /></div></div>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="reveal"><div class="eyebrow">01 Untuk siapa</div><h2 class="t-h2" style="margin-top:var(--s-4)">Peserta yang kami layani.</h2></div>
+      <ol class="list-num reveal">
+        {d.audiences.map((a) => <li><div><strong>{a.name}</strong>{a.text}</div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section block-dark on-dark">
+    <div class="container">
+      <div class="sec-head reveal"><div><div class="eyebrow">02 Tujuan kegiatan</div><h2 class="t-h2">Yang dibawa pulang peserta.</h2></div></div>
+      <div class="method reveal">
+        {d.goals.map((g, i) => <article><div class="t-num">{String(i + 1).padStart(2, '0')}</div><h3 class="t-h3">{g.title}</h3><p class="t-small">{g.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="eyebrow">03 Susunan acara</div>
+        <h2 class="t-h2" style="margin-top:var(--s-4)">{d.rundown.title}.</h2>
+        <p class="t-body" style="margin-top:var(--s-4)">Contoh ini bisa diubah. Susunan final kami buat bersama panitia setelah tanggal, jumlah peserta, dan paket disepakati.</p>
+      </div>
+      <dl class="rundown reveal">
+        {d.rundown.items.map((r) => <div><dt>{r.time}</dt><dd>{r.item}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section block-sand">
+    <div class="container">
+      <div class="sec-head reveal"><div><div class="eyebrow">04 Paket yang cocok</div><h2 class="t-h2">Paket dan aktivitas untuk {d.label.toLowerCase()}.</h2></div><p class="t-body">Tarif dari pricelist 2026. Klik paket untuk melihat rincian dan isi paket.</p></div>
+      <div class="rail acts" data-stagger>{acts.map((a, i) => <ActivityCard entry={a} index={i + 1} />)}</div>
+      <div class="rail-dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  {entry.body?.trim() && <section class="section"><div class="container"><div class="prose"><Content /></div></div></section>}
+
+  {d.faq.length > 0 && (
+    <section class="section">
+      <div class="container two-col">
+        <div class="reveal"><div class="eyebrow">05 Pertanyaan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Pertanyaan tentang program {d.label.toLowerCase()}.</h2></div>
+        <div class="reveal"><Faq items={d.faq} /></div>
+      </div>
+    </section>
+  )}
+
+  <section class="section--tight" style="padding-top:0">
+    <div class="container">
+      <div class="t-label" style="margin-bottom:var(--s-4)">Program lain</div>
+      <div class="list-num" style="counter-reset:none">
+        {others.map((o) => <a href={`/program/${o.id}`} style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:var(--rule-soft);font-family:var(--font-display);font-weight:700;font-size:1.3rem">{o.data.label}<span style="color:var(--red-500)">→</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta waText={waText} title={`Rencanakan kegiatan ${d.label.toLowerCase()}.`} />
+</Base>

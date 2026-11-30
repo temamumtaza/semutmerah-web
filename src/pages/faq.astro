@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { generalFaq } from '../data/faq';
+import { breadcrumbs, faqPage } from '../lib/schema';
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { title: 'Umum', items: generalFaq },
+  ...programs.filter((p) => p.data.faq.length).map((p) => ({ title: p.data.label, items: p.data.faq })),
+  ...activities.filter((a) => a.data.faq.length).map((a) => ({ title: a.data.title, items: a.data.faq })),
+];
+const all = groups.flatMap((g) => g.items);
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'FAQ', url: '/faq' }];
+---
+<Base title="FAQ Outbound, Jeep Trip & Paket Edukasi" description="Pertanyaan yang sering diajukan tentang paket outbound, jeep trip, river tubing, paket edukasi, harga, dan cara pemesanan di Semut Merah Event Organizer." schema={[breadcrumbs(crumbs), faqPage(all)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">FAQ</div><h1 class="t-h1">Pertanyaan yang sering diajukan.</h1></div>
+        <p class="t-lede">Belum menemukan jawabannya? Tanyakan langsung lewat WhatsApp.</p>
+      </div>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0">
+    <div class="container" style="display:grid;gap:var(--s-8)">
+      {groups.map((g) => (
+        <div class="two-col reveal">
+          <h2 class="t-h3">{g.title}</h2>
+          <Faq items={g.items} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

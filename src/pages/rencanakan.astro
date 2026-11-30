@@ -1,0 +1,144 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Rencanakan kegiatan', url: '/rencanakan' }];
+const segs = [
+  { v: 'Sekolah / madrasah', d: 'TK, RA, SD, MI, SMP' },
+  { v: 'Keluarga', d: 'Keluarga besar, orang tua & anak' },
+  { v: 'Komunitas / yayasan', d: 'Majelis, ibu-ibu, alumni' },
+  { v: 'Perusahaan / lembaga', d: 'Karyawan, instansi, koperasi' },
+];
+const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base hideWaFloat title="Rencanakan Kegiatan Outbound & Gathering" description="Isi form singkat untuk merencanakan outbound, gathering, jeep trip, river tubing, atau paket edukasi bersama Semut Merah. Rencana Anda langsung terkirim ke WhatsApp kami." schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head" style="padding-bottom:var(--s-6)">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Rencanakan kegiatan</div><h1 class="t-h1">Ceritakan rencana kegiatan Anda.</h1></div>
+        <p class="t-lede">Isi form singkat ini. Setelah dikirim, WhatsApp akan terbuka dengan pesan yang sudah tersusun rapi. Kami balas dengan pilihan program dan penawaran.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:var(--s-6)">
+    <div class="container">
+      <form class="planner" id="planner" novalidate>
+        <div>
+          <fieldset>
+            <legend><span class="t-num">01</span>Kelompok Anda</legend>
+            <div class="opt-grid">
+              {segs.map((s, i) => <label class="opt"><input type="radio" name="seg" value={s.v} checked={i === 0} /><span><b>{s.v}</b><small>{s.d}</small></span></label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="t-num">02</span>Data kegiatan</legend>
+            <div class="fields">
+              <div class="field"><label for="name">Nama Anda *</label><input id="name" name="name" type="text" required autocomplete="name" placeholder="Contoh: Ibu Rina" /></div>
+              <div class="field"><label for="org">Lembaga / keluarga</label><input id="org" name="org" type="text" autocomplete="organization" placeholder="Contoh: TK Pertiwi" /></div>
+              <div class="field"><label for="pax">Perkiraan peserta *</label><input id="pax" name="pax" type="number" min="1" required inputmode="numeric" placeholder="Contoh: 40" /></div>
+              <div class="field"><label for="date">Rencana tanggal</label><input id="date" name="date" type="date" /></div>
+              <div class="field"><label for="duration">Durasi</label>
+                <select id="duration" name="duration">
+                  <option>Setengah hari</option><option selected>Satu hari</option><option>2 hari 1 malam</option><option>3 hari 2 malam</option><option>Belum tahu</option>
+                </select>
+              </div>
+              <div class="field"><label for="origin">Berangkat dari</label><input id="origin" name="origin" type="text" placeholder="Contoh: Sukoharjo" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="t-num">03</span>Paket yang diminati</legend>
+            <div class="opt-grid">
+              {activities.map((a) => <label class="opt" data-slug={a.id}><input type="checkbox" name="paket" value={a.data.title} /><span><b>{a.data.title}</b><small>{a.data.category}</small></span></label>)}
+              <label class="opt"><input type="checkbox" name="paket" value="Belum tahu, minta saran" /><span><b>Belum tahu</b><small>Minta saran dari tim kami</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="t-num">04</span>Catatan</legend>
+            <div class="field"><label for="notes">Kebutuhan lain (opsional)</label><textarea id="notes" name="notes" rows="3" placeholder="Contoh: butuh transportasi, ada peserta lansia, tujuan kegiatan"></textarea></div>
+          </fieldset>
+        </div>
+
+        <aside class="summary-card block-dark on-dark">
+          <div class="form-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="eyebrow">Kirim lewat WhatsApp</div>
+          <p class="t-h3" style="margin-top:var(--s-4)">Pesan Anda langsung masuk ke tim kami.</p>
+          <ol class="steps-mini">
+            <li>Isi form di samping.</li>
+            <li>Tekan tombol kirim, WhatsApp terbuka dengan pesan siap kirim.</li>
+            <li>Kami balas dengan pilihan program dan penawaran.</li>
+          </ol>
+          <p class="form-error" id="err" role="alert" hidden>Mohon isi nama dan perkiraan jumlah peserta.</p>
+          <button type="submit" class="btn btn--primary" style="margin-top:var(--s-5);width:100%;justify-content:center">Kirim ke WhatsApp <span class="arrow">→</span></button>
+          <p class="disclaimer">WhatsApp {site.whatsappDisplay} · {site.contactPerson}</p>
+        </aside>
+      </form>
+    </div>
+  </section>
+  <div class="plan-bar">
+    <span class="t-small" style="color:#D9D1C6">Pesan langsung ke WhatsApp</span>
+    <button type="submit" form="planner" class="btn btn--primary">Kirim ke WA</button>
+  </div>
+</Base>
+
+<script>
+  import { waLink } from '../data/site';
+  const f = document.getElementById('planner') as HTMLFormElement;
+  const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+  // Prefill paket dari query string (?paket=slug)
+  const pre = new URLSearchParams(location.search).get('paket');
+  if (pre) f.querySelectorAll<HTMLInputElement>('input[name="paket"]').forEach((c) => {
+    if (c.closest('label')?.dataset.slug === pre) c.checked = true;
+  });
+
+  // Progres pengisian: 4 bagian
+  const bars = [...document.querySelectorAll('.form-progress i')];
+  const progress = () => {
+    const done = [
+      !!f.querySelector('input[name="seg"]:checked'),
+      !!(v('name') && v('pax')),
+      !!f.querySelector('input[name="paket"]:checked'),
+      !!(v('date') || v('notes')),
+    ];
+    bars.forEach((b, i) => b.classList.toggle('on', done[i]));
+  };
+  f.addEventListener('input', progress); f.addEventListener('change', progress); progress();
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const err = document.getElementById('err') as HTMLElement;
+    if (!v('name') || !v('pax')) {
+      err.hidden = false;
+      (f.elements.namedItem(!v('name') ? 'name' : 'pax') as HTMLInputElement).focus();
+      return;
+    }
+    err.hidden = true;
+    const seg = (f.querySelector('input[name="seg"]:checked') as HTMLInputElement)?.value ?? '';
+    const paket = [...f.querySelectorAll<HTMLInputElement>('input[name="paket"]:checked')].map((c) => c.value);
+    const date = v('date');
+    const lines = [
+      'Halo Semut Merah, saya ingin merencanakan kegiatan.',
+      '',
+      `Nama: ${v('name')}`,
+      ...(v('org') ? [`Lembaga/keluarga: ${v('org')}`] : []),
+      `Kelompok: ${seg}`,
+      `Perkiraan peserta: ${v('pax')} orang`,
+      `Rencana tanggal: ${date ? new Date(date + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'belum pasti'}`,
+      `Durasi: ${v('duration')}`,
+      ...(v('origin') ? [`Berangkat dari: ${v('origin')}`] : []),
+      `Paket diminati: ${paket.length ? paket.join(', ') : 'belum tahu, minta saran'}`,
+      ...(v('notes') ? ['', `Catatan: ${v('notes')}`] : []),
+      '',
+      'Mohon info ketersediaan dan penawarannya. Terima kasih.',
+    ];
+    (window as any).umami?.track('form-wa', { seg, pax: Number(v('pax')) });
+    location.href = waLink(lines.join('\n'));
+  });
+</script>

@@ -1,0 +1,55 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, rupiah } from '../../data/site';
+import { article, breadcrumbs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all.map((a) => ({ params: { slug: a.id }, props: { entry: a } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const related = await getEntries(d.related);
+const url = `/artikel/${entry.id}`;
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Artikel', url: '/artikel' }, { name: d.title, url }];
+const img = await getImage({ src: d.image, width: 1200, format: 'jpg' });
+const date = d.date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={d.title} description={d.description} image={d.image} schema={[breadcrumbs(crumbs), article({ title: d.title, description: d.description, url, date: d.date, image: new URL(img.src, site.url).href })]}>
+  <article>
+    <header class="page-head">
+      <div class="container">
+        <Crumbs items={crumbs} />
+        <div class="eyebrow" style="margin-top:var(--s-6)">{d.category} · {date}</div>
+        <h1 class="t-h1" style="margin-top:var(--s-4);max-width:900px">{d.title}</h1>
+        <p class="t-lede" style="margin-top:var(--s-5);max-width:680px">{d.description}</p>
+      </div>
+    </header>
+    <div class="container page-hero"><div class="photo"><Image src={d.image} alt={d.imageAlt} widths={[640, 960, 1280]} sizes="(max-width:1200px) 100vw, 1200px" loading="eager" fetchpriority="high" /></div></div>
+    <section class="section">
+      <div class="container two-col article-grid">
+        <div class="prose" data-progress><Content /><p style="margin-top:2.4em"><button type="button" class="share" data-share>Bagikan artikel ↗</button></p></div>
+        <aside>
+          {related.length > 0 && (
+            <div style="position:sticky;top:100px">
+              <div class="t-label" style="margin-bottom:var(--s-3)">Program terkait</div>
+              {related.map((p) => (
+                <a href={`/program/${p.id}`} style="display:block;padding:14px 0;border-top:var(--rule-strong)">
+                  <span class="t-h4" style="display:block">{p.data.label}</span>
+                  <span class="t-small">{p.data.priceLabel} {rupiah(p.data.priceFrom)}</span>
+                </a>
+              ))}
+              <a class="btn btn--primary" href="/rencanakan" style="margin-top:var(--s-5)">Isi form kegiatan <span class="arrow">→</span></a>
+            </div>
+          )}
+        </aside>
+      </div>
+    </section>
+  </article>
+  <Cta />
+</Base>

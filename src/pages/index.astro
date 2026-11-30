@@ -1,0 +1,240 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { site, rupiah, waLink } from '../data/site';
+import { generalFaq } from '../data/faq';
+import { portfolio, segmentLabel } from '../data/portfolio';
+import { faqPage } from '../lib/schema';
+import hero from '../assets/photos/cover-aerial.jpg';
+import methodPhoto from '../assets/photos/outbound-teamwork.jpg';
+import g1 from '../assets/photos/semut-outbound-cover.jpg';
+import g2 from '../assets/photos/anak-kereta.jpg';
+import g3 from '../assets/photos/river-tubing-vertikal.jpg';
+import g4 from '../assets/photos/krl-dalam.jpg';
+import g5 from '../assets/photos/edukasi-pemadam.jpg';
+import g6 from '../assets/photos/jeep-hijau.jpg';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
+const featured = ['outbound-edukatif', 'jeep-trip', 'river-tubing', 'edukasi-kereta-bandara', 'edukasi-petik-kelinci', 'krl-solo-jogja'].map((id) => activities.find((a) => a.id === id)!);
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+
+// Data pencari program (dirender di server, dipakai skrip interaksi)
+const finderData: Record<string, unknown> = { _wa: site.whatsapp };
+for (const p of programs) {
+  const acts = (await getEntries(p.data.activities)).slice(0, 3);
+  finderData[p.id] = {
+    label: p.data.label,
+    items: await Promise.all(acts.map(async (a) => ({
+      id: a.id,
+      title: a.data.title,
+      note: a.data.summary.split('.')[0] + '.',
+      price: `${a.data.fromPrice ? 'mulai ' : ''}${rupiah(a.data.price)} / ${a.data.unit}`,
+      img: (await getImage({ src: a.data.image, width: 200, height: 200, fit: 'cover', format: 'webp' })).src,
+    }))),
+  };
+}
+const first = programs[0];
+const firstData = finderData[first.id] as any;
+
+const heroWords = ['Outbound', 'edukatif,', 'capacity', 'building', '&'];
+const ticker = ['Outbound edukatif', 'Family gathering', 'Capacity building', 'Jeep trip Kemuning', 'River tubing', 'Edukasi kereta api', 'KRL Solo–Jogja', 'Petik stroberi'];
+const gallery = [
+  { src: g1, alt: 'Komunitas menari bersama saat outbound', cls: 'g1', pos: '50% 60%' },
+  { src: g2, alt: 'Anak duduk di kursi kereta saat edukasi kereta api', cls: '' },
+  { src: g3, alt: 'Rombongan river tubing di sungai Kemuning', cls: '' },
+  { src: g4, alt: 'Rombongan TK dan orang tua di dalam KRL', cls: 'g4' },
+  { src: g5, alt: 'Rombongan anak di depan mobil pemadam kebakaran', cls: 'wide' },
+  { src: g6, alt: 'Peserta berfoto di atas jeep di Kemuning', cls: 'wide' },
+];
+---
+<Base title={`${site.name} — Outbound Edukatif & Gathering di Kemuning, Tawangmangu`} description={site.description} schema={[faqPage(generalFaq)]}>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow rise d1">Kemuning · Ngargoyoso · Tawangmangu</div>
+      <div class="hero-grid">
+        <h1 class="t-hero words" aria-label="Outbound edukatif, capacity building & gathering.">
+          {heroWords.map((w, i) => <><span class="w" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}
+          <span class="w" aria-hidden="true"><span style={`--i:${heroWords.length}`}><em>gathering.</em></span></span>
+        </h1>
+        <div class="rise d3">
+          <p class="t-lede">Untuk sekolah, keluarga, komunitas, dan perusahaan. Kami rancang kegiatan sesuai usia peserta dan tujuan acara, lengkap dengan makan dan dokumentasi.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="/rencanakan">Rencanakan kegiatan <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="#cari-program">Cari program</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container hero-photo">
+      <div class="photo unveil"><Image src={hero} alt="Peserta outbound membentuk lingkaran besar, foto udara" widths={[480, 768, 1080, 1600]} sizes="(max-width:1200px) 100vw, 1200px" quality={68} loading="eager" fetchpriority="high" style="object-position:50% 55%" /></div>
+      <div class="hero-stats">
+        <div class="stats">
+          <div class="stat"><b data-count>{portfolio.length}</b><span>Kegiatan terdokumentasi</span></div>
+          <div class="stat"><b data-count>{activities.length}</b><span>Pilihan paket</span></div>
+          <div class="stat"><b data-count>3</b><span>Lokasi di Karanganyar</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PITA BERJALAN -->
+  <div class="marquee" aria-hidden="true" style="margin-top:var(--s-8)">
+    <div class="track">
+      {[...ticker, ...ticker].map((t) => <><span>{t}</span><span class="dot">✦</span></>)}
+    </div>
+  </div>
+
+  <!-- PENCARI PROGRAM -->
+  <section class="section" id="cari-program">
+    <div class="container">
+      <div class="finder reveal" data-finder>
+        <script type="application/json" set:html={JSON.stringify(finderData)} />
+        <div class="eyebrow">Cari program</div>
+        <h2 class="t-h2" style="margin-top:var(--s-3)">Untuk siapa kegiatannya?</h2>
+        <div class="filters" style="margin:var(--s-5) calc(-1 * var(--s-5)) 0;padding:0 var(--s-5)">
+          {programs.map((p, i) => <button type="button" class="filter" data-seg={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.data.label}</button>)}
+        </div>
+        <div class="finder-result" aria-live="polite">
+          {firstData.items.map((it: any, i: number) => (
+            <a class="finder-card" style={`--i:${i}`} href={`/aktivitas/${it.id}`}>
+              <div class="photo"><img src={it.img} alt="" loading="lazy" width="200" height="200" /></div>
+              <div><b>{it.title}</b><small>{it.note}</small><div class="price">{it.price}</div></div>
+            </a>
+          ))}
+        </div>
+        <div class="finder-cta">
+          <a class="btn btn--primary" data-finder-link href={`/program/${first.id}`}>Lihat program {first.data.label.toLowerCase()} →</a>
+          <a class="btn btn--outline-light" data-finder-wa href={waLink(`Halo Semut Merah, saya ingin bertanya tentang program ${first.data.label.toLowerCase()}.`)}>Tanya via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDEKATAN -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">01 Pendekatan</div><h2 class="t-h1">Bermain dengan tujuan.</h2></div>
+        <p class="t-body">Setiap permainan kami pilih untuk melatih satu hal, lalu kami tutup dengan refleksi singkat. Peserta pulang dengan pengalaman yang menyenangkan sekaligus pelajaran yang bisa dipakai di sekolah, rumah, atau kantor.</p>
+      </div>
+      <div class="pillars" data-stagger>
+        <article class="reveal"><div class="t-num">01</div><h3 class="t-h3">Edukasi</h3><p class="t-body">Permainan dan kunjungan edukatif sesuai usia, dari TK sampai dewasa: kereta api, bandara, petik tanaman, hingga KRL.</p></article>
+        <article class="reveal"><div class="t-num">02</div><h3 class="t-h3">Kedekatan</h3><p class="t-body">Gathering yang mempererat hubungan keluarga, kolega, dan teman, termasuk permainan berpasangan orang tua dan anak.</p></article>
+        <article class="reveal"><div class="t-num">03</div><h3 class="t-h3">Capacity building</h3><p class="t-body">Tantangan kelompok untuk melatih komunikasi, pembagian peran, dan kepemimpinan bagi guru, komunitas, dan karyawan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="section block-sand">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">02 Program</div><h2 class="t-h1">Program untuk setiap kelompok.</h2></div>
+        <p class="t-body">Geser untuk melihat semua program. Setiap program punya tujuan, contoh susunan acara, dan paket yang cocok.</p>
+      </div>
+      <div class="rail segs" data-stagger>
+        {programs.map((p, i) => (
+          <a class="seg reveal" href={`/program/${p.id}`}>
+            <div class="photo"><Image src={p.data.image} alt={p.data.imageAlt} widths={[320, 480, 640]} sizes="(max-width:768px) 64vw, (max-width:1024px) 50vw, 280px" /></div>
+            <div class="body">
+              <div class="row"><span class="t-num">{String(i + 1).padStart(2, '0')}</span><span class="t-label">mulai {rupiah(p.data.priceFrom)}</span></div>
+              <h3 class="t-h4">{p.data.label}</h3>
+              <span class="more">Lihat program →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="rail-dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- METODE -->
+  <section class="section block-dark on-dark">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">03 Metode</div><h2 class="t-h1">Lakukan, refleksikan, terapkan.</h2></div>
+        <p class="t-body">Alur yang sama kami pakai untuk anak TK maupun karyawan, dengan bahasa dan permainan yang berbeda.</p>
+      </div>
+      <div class="method" data-stagger>
+        <article class="reveal"><div class="t-num">01</div><h3 class="t-h3">Lakukan</h3><p class="t-small">Peserta mengalami langsung lewat permainan kelompok, petualangan, atau kunjungan edukatif.</p></article>
+        <article class="reveal"><div class="t-num">02</div><h3 class="t-h3">Refleksikan</h3><p class="t-small">Fasilitator mengajak peserta membahas apa yang terjadi dan apa yang mereka rasakan.</p></article>
+        <article class="reveal"><div class="t-num">03</div><h3 class="t-h3">Terapkan</h3><p class="t-small">Peserta menemukan sendiri pelajaran yang bisa dibawa pulang ke kelas, rumah, atau tempat kerja.</p></article>
+      </div>
+      <div class="photo parallax" style="margin-top:var(--s-7);aspect-ratio:16/9"><Image src={methodPhoto} alt="Peserta bekerja sama memegang tali dalam permainan kelompok" widths={[480, 768, 1280]} sizes="(max-width:1200px) 100vw, 1200px" /></div>
+    </div>
+  </section>
+
+  <!-- PAKET -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">04 Paket</div><h2 class="t-h1">Paket dan tarif.</h2></div>
+        <div>
+          <p class="t-body">Tarif pricelist 2026. Paket outbound sudah termasuk sarapan, makan siang, banner, dan dokumentasi.</p>
+          <a class="link" href="/aktivitas" style="display:inline-block;margin-top:var(--s-4)">Lihat semua paket</a>
+        </div>
+      </div>
+      <div class="rail acts" data-stagger>
+        {featured.map((a, i) => <ActivityCard entry={a} index={i + 1} />)}
+      </div>
+      <div class="rail-dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- LOKASI -->
+  <section class="section block-sand">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">05 Lokasi</div><h2 class="t-h1">Di lereng Gunung Lawu.</h2></div>
+        <p class="t-body">Kegiatan alam kami berlangsung di Kabupaten Karanganyar. Paket edukasi transportasi berlangsung di Solo, Bandara Adi Soemarmo, dan Yogyakarta.</p>
+      </div>
+      <div class="rail acts" data-stagger>
+        {locations.map((l) => (
+          <a class="card-act reveal" href={`/lokasi/${l.id}`}>
+            <div class="photo" style="aspect-ratio:4/5"><Image src={l.data.image} alt={l.data.imageAlt} widths={[400, 640]} sizes="(max-width:768px) 80vw, (max-width:1024px) 50vw, 380px" /></div>
+            <h3 class="t-h3" style="margin-top:var(--s-4)">{l.data.title}</h3>
+            <p class="t-small" style="margin-top:var(--s-2)">{l.data.lede}</p>
+          </a>
+        ))}
+      </div>
+      <div class="rail-dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- KLIEN & GALERI -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">06 Klien</div><h2 class="t-h1">Siapa saja yang pernah bersama kami.</h2></div>
+        <div>
+          <p class="t-body">TK, RA, dan KB; SD dan MI; komunitas ibu-ibu dan majelis; keluarga besar; yayasan; hingga perusahaan. Ketuk foto untuk memperbesar.</p>
+          <a class="link" href="/portofolio" style="display:inline-block;margin-top:var(--s-4)">Lihat portofolio</a>
+        </div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b data-count>{portfolio.length}</b><span>Kegiatan terdokumentasi</span></div>
+        {(['sekolah', 'komunitas'] as const).map((s) => <div class="stat"><b data-count>{portfolio.filter((p) => p.segment === s).length}</b><span>{segmentLabel[s]}</span></div>)}
+      </div>
+      <div class="gallery" style="margin-top:var(--s-7)" data-stagger>
+        {gallery.map((g) => <div class={`photo reveal ${g.cls}`} data-lightbox><Image src={g.src} alt={g.alt} widths={[400, 800]} sizes={g.cls ? '(max-width:768px) 100vw, 600px' : '(max-width:768px) 50vw, 300px'} style={g.pos ? `object-position:${g.pos}` : undefined} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section block-sand">
+    <div class="container two-col">
+      <div class="reveal"><div class="eyebrow">07 Pertanyaan umum</div><h2 class="t-h1" style="margin-top:var(--s-3)">Yang sering ditanyakan.</h2><a class="link" href="/faq" style="display:inline-block;margin-top:var(--s-5)">Semua pertanyaan</a></div>
+      <div class="reveal"><Faq items={generalFaq.slice(0, 5)} /></div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

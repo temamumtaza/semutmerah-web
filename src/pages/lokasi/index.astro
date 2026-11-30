@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { breadcrumbs } from '../../lib/schema';
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Lokasi', url: '/lokasi' }];
+---
+<Base title="Lokasi Outbound di Karanganyar: Kemuning, Ngargoyoso, Tawangmangu" description="Lokasi kegiatan outbound, jeep, river tubing, dan gathering Semut Merah di Kabupaten Karanganyar: Kemuning, Ngargoyoso, dan Tawangmangu." schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Lokasi</div><h1 class="t-h1">Lokasi kegiatan di Karanganyar.</h1></div>
+        <p class="t-lede">Kemuning, Ngargoyoso, dan Tawangmangu di lereng Gunung Lawu. Udara sejuk, kebun teh, sungai, dan pilihan penginapan.</p>
+      </div>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0">
+    <div class="container three-col">
+      {locations.map((l, i) => (
+        <a class="card-venue reveal" href={`/lokasi/${l.id}`} style="display:block">
+          <div class="photo" style="aspect-ratio:4/5"><Image src={l.data.image} alt={l.data.imageAlt} widths={[400, 640]} sizes="(max-width:960px) 50vw, 380px" /></div>
+          <div class="t-num" style="margin-top:var(--s-4);font-size:1.4rem">{String(i + 1).padStart(2, '0')}</div>
+          <h2 class="t-h2" style="margin-top:var(--s-2)">{l.data.title}</h2>
+          <p class="t-small" style="margin-top:var(--s-3)">{l.data.lede}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site, waLink } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Kontak', url: '/kontak' }];
+---
+<Base title="Kontak Semut Merah Event Organizer" description={`Hubungi Semut Merah Event Organizer lewat WhatsApp ${site.whatsappDisplay} (${site.contactPerson}) untuk outbound, gathering, jeep trip, dan paket edukasi di Karanganyar.`} schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Kontak</div><h1 class="t-h1">Hubungi kami.</h1></div>
+        <p class="t-lede">Cara tercepat adalah WhatsApp. Sampaikan jenis kelompok, perkiraan jumlah peserta, dan rencana tanggal.</p>
+      </div>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0">
+    <div class="container two-col">
+      <div class="block-red" style="padding:var(--s-7)">
+        <div class="eyebrow" style="color:#fff">WhatsApp</div>
+        <p class="t-h2" style="margin-top:var(--s-4)">{site.whatsappDisplay}</p>
+        <p class="t-body" style="margin-top:var(--s-2)">{site.contactPerson}</p>
+        <a class="btn btn--light" style="margin-top:var(--s-6)" href={waLink('Halo Semut Merah, saya ingin bertanya tentang kegiatan outbound.')} data-label="kontak"><span class="dot"></span>Chat WhatsApp</a>
+      </div>
+      <dl class="facts-list">
+        <div><dt>Email</dt><dd><a class="link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Basis kegiatan</dt><dd>{site.address.locality}, {site.address.region}</dd></div>
+        <div><dt>Instagram</dt><dd><a class="link" href={site.social.instagram} target="_blank" rel="noopener">@semutmerah.outbond</a></dd></div>
+        <div><dt>Facebook</dt><dd><a class="link" href={site.social.facebook} target="_blank" rel="noopener">Semut Merah Event Organizer</a></dd></div>
+        <div><dt>TikTok</dt><dd><a class="link" href={site.social.tiktok} target="_blank" rel="noopener">@semutmerah.eo</a></dd></div>
+        <div><dt>YouTube</dt><dd><a class="link" href={site.social.youtube} target="_blank" rel="noopener">@semutmerahoutbound</a></dd></div>
+        <div><dt>Form kegiatan</dt><dd><a class="link" href="/rencanakan">Rencanakan kegiatan</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

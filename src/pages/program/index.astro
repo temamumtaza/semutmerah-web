@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { rupiah } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Program', url: '/program' }];
+---
+<Base title="Program Outbound untuk Sekolah, Keluarga, Komunitas & Perusahaan" description="Program outbound edukatif, family gathering, dan capacity building Semut Merah untuk sekolah, keluarga, komunitas, dan perusahaan di Kemuning, Ngargoyoso, dan Tawangmangu, Karanganyar." schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Program</div><h1 class="t-h1">Program untuk setiap kelompok.</h1></div>
+        <p class="t-lede">Setiap program punya tujuan, contoh susunan acara, dan pilihan paket yang berbeda. Pilih yang paling sesuai dengan kelompok Anda.</p>
+      </div>
+    </div>
+  </header>
+  <section class="section" style="padding-top:0">
+    <div class="container" style="display:grid;gap:var(--s-9)">
+      {programs.map((p, i) => (
+        <a class="two-col reveal" href={`/program/${p.id}`} style="align-items:center">
+          <div class="photo" style="aspect-ratio:4/3"><Image src={p.data.image} alt={p.data.imageAlt} widths={[480, 720, 960]} sizes="(max-width:960px) 100vw, 560px" /></div>
+          <div>
+            <div class="t-num" style="font-size:2.4rem">{String(i + 1).padStart(2, '0')}</div>
+            <div class="eyebrow" style="margin-top:var(--s-4)">{p.data.label}</div>
+            <h2 class="t-h2" style="margin-top:var(--s-3)">{p.data.title}</h2>
+            <p class="t-body" style="margin-top:var(--s-4)">{p.data.lede}</p>
+            <div class="price-hero" style="margin-top:var(--s-5)"><div class="t-label">{p.data.priceLabel}</div><div class="t-price" style="font-size:2rem">{rupiah(p.data.priceFrom)}<small>/ {p.data.priceUnit}</small></div></div>
+            <span class="btn btn--dark" style="margin-top:var(--s-5)">Lihat program <span class="arrow">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import Cta from '../../components/Cta.astro';
+import { breadcrumbs } from '../../lib/schema';
+const all = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Paket & aktivitas', url: '/aktivitas' }];
+---
+<Base title="Paket Outbound, Jeep Trip, River Tubing & Paket Edukasi – Harga 2026" description="Daftar paket dan tarif Semut Merah 2026: paket outbound anak Rp85.000, dewasa Rp90.000, family Rp160.000; jeep trip Kemuning mulai Rp400.000/jeep; river tubing mulai Rp35.000; paket edukasi kereta api, bandara, petik tanaman, dan KRL Solo–Jogja." schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Paket &amp; aktivitas</div><h1 class="t-h1">Daftar paket dan tarif 2026.</h1></div>
+        <p class="t-lede">Paket outbound sudah termasuk sarapan, makan siang, banner, dan dokumentasi. Paket lain bisa ditambahkan sesuai kebutuhan rombongan.</p>
+      </div>
+    </div>
+  </header>
+  <section class="section" style="padding-top:var(--s-4)">
+    <div class="container">
+      <div class="filters" data-filters="#daftar-paket" role="group" aria-label="Filter paket">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="filter" data-filter="outbound" aria-pressed="false">Outbound</button>
+        <button type="button" class="filter" data-filter="petualangan" aria-pressed="false">Petualangan</button>
+        <button type="button" class="filter" data-filter="edukasi" aria-pressed="false">Edukasi</button>
+      </div>
+      <div class="acts" id="daftar-paket" data-stagger>{all.map((a, i) => <ActivityCard entry={a} index={i + 1} headingLevel="h2" />)}</div>
+    </div>
+  </section>
+  <Cta />
+</Base>

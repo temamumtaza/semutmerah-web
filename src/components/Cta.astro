@@ -1,0 +1,27 @@
+---
+import { waLink } from '../data/site';
+interface Props { title?: string; text?: string; waText?: string; eyebrow?: string }
+const {
+  title = 'Rencanakan kegiatan bersama kami.',
+  text = 'Kirimkan perkiraan jumlah peserta, rencana tanggal, dan jenis kegiatan. Kami balas dengan pilihan program dan perkiraan biaya.',
+  waText = 'Halo Semut Merah, saya ingin merencanakan kegiatan outbound.',
+  eyebrow = 'Kontak',
+} = Astro.props;
+---
+<section class="section--tight">
+  <div class="container">
+    <div class="block-red cta reveal">
+      <div>
+        <div class="eyebrow">{eyebrow}</div>
+        <h2 class="t-h1">{title}</h2>
+      </div>
+      <div>
+        <p class="t-body" style="margin-bottom:var(--s-5)">{text}</p>
+        <div class="btns">
+          <a class="btn btn--light" href={waLink(waText)} data-label="cta"><span class="dot"></span>Chat WhatsApp</a>
+          <a class="btn btn--outline-light" href="/rencanakan">Isi form kegiatan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

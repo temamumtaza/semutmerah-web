@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { portfolio, segmentLabel, type Segment } from '../../data/portfolio';
+import { breadcrumbs } from '../../lib/schema';
+import p1 from '../../assets/photos/tk-fasilitator.jpg';
+import p2 from '../../assets/photos/edukasi-kereta-stasiun.jpg';
+import p3 from '../../assets/photos/semut-outbound-activity.jpg';
+import p4 from '../../assets/photos/cover-aerial.jpg';
+import p5 from '../../assets/photos/edukasi-pemadam.jpg';
+import p6 from '../../assets/photos/rombongan-keluarga.jpg';
+
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Portofolio', url: '/portofolio' }];
+const order: Segment[] = ['sekolah', 'komunitas', 'keluarga', 'perusahaan'];
+const published = portfolio.filter((p) => p.publish);
+const photos = [
+  { src: p1, alt: 'Rombongan TK berpose bersama fasilitator', cap: 'Outbound TK' },
+  { src: p2, alt: 'Rombongan TK dan guru di stasiun kereta', cap: 'Edukasi kereta api' },
+  { src: p3, alt: 'Komunitas ibu-ibu dalam permainan outbound', cap: 'Gathering komunitas' },
+  { src: p4, alt: 'Karyawan membentuk lingkaran besar, foto udara', cap: 'Gathering perusahaan' },
+  { src: p5, alt: 'Rombongan anak di depan mobil pemadam kebakaran', cap: 'Edukasi pemadam kebakaran' },
+  { src: p6, alt: 'Rombongan keluarga berfoto bersama di lapangan', cap: 'Rombongan keluarga' },
+];
+---
+<Base title="Portofolio Kegiatan Outbound & Gathering" description="Portofolio kegiatan Semut Merah Event Organizer: outbound sekolah TK, RA, SD, MI, gathering komunitas, keluarga besar, yayasan, dan perusahaan di Karanganyar dan sekitarnya." schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Portofolio</div><h1 class="t-h1">Kegiatan yang sudah kami jalankan.</h1></div>
+        <p class="t-lede">Sekolah, madrasah, komunitas, keluarga besar, yayasan, dan perusahaan dari Karanganyar, Boyolali, Klaten, hingga Lamongan.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="seg-count reveal">
+        {order.map((s) => <div><b>{portfolio.filter((p) => p.segment === s).length}</b><span class="t-label">{segmentLabel[s]}</span></div>)}
+      </div>
+      <p class="t-small reveal" style="margin-top:var(--s-4)">Jumlah kegiatan dari arsip dokumentasi kami.</p>
+    </div>
+  </section>
+
+  <section class="section block-sand">
+    <div class="container">
+      <div class="three-col">
+        {photos.map((p) => (
+          <figure class="reveal">
+            <div class="photo" style="aspect-ratio:4/3"><Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(max-width:960px) 50vw, 380px" /></div>
+            <figcaption class="t-label" style="margin-top:var(--s-3)">{p.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {published.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="sec-head reveal"><div><div class="eyebrow">Cerita kegiatan</div><h2 class="t-h2">Catatan per kegiatan.</h2></div></div>
+        <ol class="list-num">{published.map((p) => <li><a href={`/portofolio/${p.slug}`}><strong>{p.name}</strong>{segmentLabel[p.segment]}{p.date && ` · ${p.date}`}</a></li>)}</ol>
+      </div>
+    </section>
+  )}
+
+  <Cta title="Jadikan kegiatan Anda berikutnya." />
+</Base>

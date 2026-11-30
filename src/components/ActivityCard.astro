@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { rupiah } from '../data/site';
+interface Props { entry: CollectionEntry<'activities'>; index?: number; headingLevel?: 'h2' | 'h3' }
+const { entry, index, headingLevel = 'h3' } = Astro.props;
+const d = entry.data;
+const H = headingLevel;
+const num = String(index ?? d.order).padStart(2, '0');
+const cat = d.category.startsWith('Paket edukasi') ? 'edukasi' : d.category.startsWith('Outbound') ? 'outbound' : 'petualangan';
+---
+<a class="card-act reveal" href={`/aktivitas/${entry.id}`} data-cat={cat}>
+  <div class="photo"><Image src={d.image} alt={d.imageAlt} widths={[400, 640, 800]} sizes="(max-width:560px) 100vw, (max-width:960px) 50vw, 380px" style={`object-position:${d.imagePosition}`} /></div>
+  <div class="meta"><span class="t-num">{num}</span><span class="t-label">{d.category}</span></div>
+  <H class="t-h4">{d.title}</H>
+  <div class="price t-price">{d.fromPrice && <small class="from">mulai </small>}{rupiah(d.price)} <small>/ {d.unit}</small></div>
+</a>

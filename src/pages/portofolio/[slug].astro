@@ -1,0 +1,28 @@
+---
+// Halaman per kegiatan. Hanya dibuat untuk item dengan publish: true di src/data/portfolio.ts.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { portfolio, segmentLabel, type PortfolioItem } from '../../data/portfolio';
+import { breadcrumbs } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return portfolio.filter((p) => p.publish).map((p) => ({ params: { slug: p.slug }, props: { item: p } }));
+}
+const { item } = Astro.props as { item: PortfolioItem };
+const url = `/portofolio/${item.slug}`;
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Portofolio', url: '/portofolio' }, { name: item.name, url }];
+const title = `${item.name}${item.location ? ` di ${item.location}` : ''}`;
+---
+<Base title={`Kegiatan ${title}`} description={item.summary ?? `Dokumentasi kegiatan ${item.name} bersama Semut Merah Event Organizer.`} schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="eyebrow" style="margin-top:var(--s-6)">{segmentLabel[item.segment]}{item.date && ` · ${item.date}`}</div>
+      <h1 class="t-h1" style="margin-top:var(--s-4)">{title}</h1>
+      {item.summary && <p class="t-lede" style="margin-top:var(--s-5);max-width:680px">{item.summary}</p>}
+      {item.activities && <div class="chips">{item.activities.map((a) => <span class="chip">{a}</span>)}</div>}
+    </div>
+  </header>
+  <Cta />
+</Base>

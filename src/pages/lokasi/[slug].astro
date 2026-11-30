@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import Cta from '../../components/Cta.astro';
+import { waLink } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('locations');
+  return all.map((l) => ({ params: { slug: l.id }, props: { entry: l } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const acts = await getEntries(d.activities);
+const url = `/lokasi/${entry.id}`;
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Lokasi', url: '/lokasi' }, { name: d.title, url }];
+const waText = `Halo Semut Merah, saya ingin merencanakan kegiatan di ${d.title}.`;
+---
+<Base title={d.seoTitle} description={d.description} image={d.image} schema={[breadcrumbs(crumbs)]} waText={waText}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow rise d1" style="margin-top:var(--s-6)">Lokasi · Karanganyar</div><h1 class="t-hero rise d2" style="margin-top:var(--s-4)">{d.title}</h1></div>
+        <div class="rise d3">
+          <p class="t-lede">{d.lede}</p>
+          <div class="actions"><a class="btn btn--primary" href={waLink(waText)} data-label="lokasi-hero">Tanya via WhatsApp <span class="arrow">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container page-hero rise d4"><div class="photo"><Image src={d.image} alt={d.imageAlt} widths={[640, 960, 1280]} sizes="(max-width:1200px) 100vw, 1200px" loading="eager" fetchpriority="high" /></div></div>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="prose reveal"><Content /></div>
+      <div class="reveal">
+        <div class="t-label" style="margin-bottom:var(--s-4)">Yang bisa dilakukan</div>
+        <ol class="list-num">{d.highlights.map((h) => <li>{h}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  {d.venues.length > 0 && (
+    <section class="section block-sand">
+      <div class="container">
+        <div class="sec-head reveal"><div><div class="eyebrow">Penginapan</div><h2 class="t-h2">Pilihan tempat menginap.</h2></div><p class="t-body">Tarif dan ketersediaan kami konfirmasi sesuai tanggal kegiatan dan jumlah peserta.</p></div>
+        <div class="two-col" style="gap:var(--s-6)">
+          {d.venues.map((v) => (
+            <article class="card-venue reveal">
+              {v.image && <div class="photo"><Image src={v.image} alt={v.name} widths={[480, 720]} sizes="(max-width:960px) 100vw, 560px" /></div>}
+              <h3 class="t-h3">{v.name}</h3>
+              <div class="chips">{v.chips.map((c) => <span class={c.startsWith('Tanpa') ? 'chip chip--outline' : 'chip'}>{c}</span>)}</div>
+              <p class="note" style="margin-top:var(--s-4)">{v.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><div><div class="eyebrow">Paket</div><h2 class="t-h2">Paket di {d.title}.</h2></div></div>
+      <div class="rail acts" data-stagger>{acts.map((a, i) => <ActivityCard entry={a} index={i + 1} />)}</div>
+      <div class="rail-dots" aria-hidden="true"></div>
+    </div>
+  </section>
+  <Cta waText={waText} title={`Rencanakan kegiatan di ${d.title}.`} />
+</Base>

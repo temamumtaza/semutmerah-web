@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+import photo from '../assets/photos/semut-outbound-cover.jpg';
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang kami', url: '/tentang' }];
+---
+<Base title="Tentang Semut Merah Event Organizer" description="Semut Merah Event Organizer adalah penyelenggara outbound edukatif, gathering, jeep trip, river tubing, dan paket edukasi di Kemuning, Ngargoyoso, dan Tawangmangu, Karanganyar." image={photo} schema={[breadcrumbs(crumbs)]}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Tentang kami</div><h1 class="t-h1">{site.motto}.</h1></div>
+        <p class="t-lede">Semut Merah Event Organizer menyelenggarakan outbound edukatif, gathering, dan paket edukasi dari basis kami di Kemuning, Ngargoyoso, Karanganyar.</p>
+      </div>
+    </div>
+  </header>
+  <div class="container page-hero"><div class="photo"><Image src={photo} alt="Peserta outbound berseragam oranye menari bersama" widths={[640, 960, 1280]} sizes="(max-width:1200px) 100vw, 1200px" style="object-position:50% 60%" /></div></div>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="reveal"><div class="eyebrow">Yang kami kerjakan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Kegiatan luar ruang yang punya tujuan.</h2></div>
+      <div class="prose reveal">
+        <p>Setiap kegiatan kami rancang agar peserta tidak hanya bersenang-senang, tetapi juga pulang dengan pengalaman bersama: kerja sama, saling percaya, dan kedekatan antarpeserta.</p>
+        <p>Kami melayani <strong>sekolah dan madrasah</strong> dari TK sampai SMP, <strong>keluarga</strong> dan keluarga besar, <strong>komunitas</strong> dan yayasan, serta <strong>perusahaan</strong> dan lembaga.</p>
+        <p>Selain outbound, kami menyelenggarakan jeep trip dan river tubing di Kemuning, serta paket edukasi kereta api, bandara, petik tanaman, rumah kelinci, dan KRL Solo–Jogja.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section block-dark on-dark">
+    <div class="container">
+      <div class="sec-head reveal"><div><div class="eyebrow">Prinsip kerja</div><h2 class="t-h2">Cara kami bekerja.</h2></div></div>
+      <div class="method reveal">
+        <article><div class="t-num">01</div><h3 class="t-h3">Sesuai usia</h3><p class="t-small">Permainan dan kunjungan kami sesuaikan dengan usia dan kemampuan peserta.</p></article>
+        <article><div class="t-num">02</div><h3 class="t-h3">Lengkap</h3><p class="t-small">Paket outbound sudah termasuk sarapan, makan siang, banner, dan dokumentasi.</p></article>
+        <article><div class="t-num">03</div><h3 class="t-h3">Bisa disesuaikan</h3><p class="t-small">Susunan acara kami buat bersama panitia, termasuk waktu ibadah dan kebutuhan khusus.</p></article>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

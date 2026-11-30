@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { rupiah, waLink } from '../../data/site';
+import { breadcrumbs, faqPage, service } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('activities');
+  return all.map((a) => ({ params: { slug: a.id }, props: { entry: a } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const others = (await getCollection('activities')).filter((a) => a.id !== entry.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const url = `/aktivitas/${entry.id}`;
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Paket & aktivitas', url: '/aktivitas' }, { name: d.title, url }];
+const waText = `Halo Semut Merah, saya ingin bertanya tentang ${d.title}.`;
+const schema = [breadcrumbs(crumbs), service({ name: d.title, description: d.description, url, price: d.unit === 'orang' ? d.price : undefined }), ...(d.faq.length ? [faqPage(d.faq)] : [])];
+---
+<Base title={d.seoTitle} description={d.description} image={d.image} schema={schema} waText={waText}>
+  <header class="page-head">
+    <div class="container">
+      <Crumbs items={crumbs} />
+      <div class="grid">
+        <div>
+          <div class="eyebrow rise d1" style="margin-top:var(--s-6)">{d.category} · {d.route}</div>
+          <h1 class="t-h1 rise d2">{d.title}</h1>
+        </div>
+        <div class="rise d3">
+          <p class="t-lede">{d.summary}</p>
+          <div class="price-hero" style="margin-top:var(--s-5)">
+            <div class="t-label">{d.fromPrice ? 'Mulai dari' : 'Tarif'}</div>
+            <div class="t-price">{rupiah(d.price)}<small>/ {d.unit}</small></div>
+          </div>
+          <div class="actions">
+            <a class="btn btn--primary" href={waLink(waText)} data-label="aktivitas-hero">Tanya via WhatsApp <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href={`/rencanakan?paket=${entry.id}`}>Isi form kegiatan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container page-hero rise d4"><div class="photo"><Image src={d.image} alt={d.imageAlt} widths={[640, 960, 1280]} sizes="(max-width:1200px) 100vw, 1200px" loading="eager" fetchpriority="high" style={`object-position:${d.imagePosition}`} /></div></div>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="eyebrow">Pilihan &amp; tarif</div>
+        <h2 class="t-h2" style="margin-top:var(--s-4)">Pilihan paket.</h2>
+        {d.note && <p class="note" style="margin-top:var(--s-5)">{d.note}</p>}
+        {d.facts.length > 0 && <dl class="facts-list" style="margin-top:var(--s-6)">{d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
+      </div>
+      <div class="reveal">
+        <table class="lines" style="margin-top:0;border-top:var(--rule-strong)">
+          <tbody>
+            {d.tiers.map((t) => (
+              <tr>
+                <td><span style="font-family:var(--font-display);font-weight:700;font-size:1.15rem">{t.name}</span>{t.detail && <small>{t.detail}</small>}</td>
+                <td style="vertical-align:top">{t.was && <s style="color:var(--ink-500);font-weight:400;margin-right:6px">{rupiah(t.was)}</s>}{rupiah(t.price)}<small>/ {t.unit}</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {d.includes.length > 0 && (
+          <div style="margin-top:var(--s-6)">
+            <div class="t-label">Sudah termasuk</div>
+            <div class="chips">{d.includes.map((i) => <span class="chip">{i}</span>)}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {entry.body?.trim() && <section class="section block-sand"><div class="container"><div class="prose reveal"><Content /></div></div></section>}
+
+  {d.faq.length > 0 && (
+    <section class="section">
+      <div class="container two-col">
+        <div class="reveal"><div class="eyebrow">Pertanyaan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Pertanyaan tentang {d.title}.</h2></div>
+        <div class="reveal"><Faq items={d.faq} /></div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal"><div><div class="eyebrow">Bisa digabung</div><h2 class="t-h2">Paket lainnya.</h2></div></div>
+      <div class="rail acts" data-stagger>{others.map((a) => <ActivityCard entry={a} />)}</div>
+      <div class="rail-dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <Cta waText={waText} />
+</Base>

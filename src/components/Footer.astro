@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import logo from '../assets/logo.png';
+import { site, waLink } from '../data/site';
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+---
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <Image class="logo" src={logo} alt="Semut Merah Event Organizer" width={180} />
+        <p style="margin-top:var(--s-5);max-width:320px">{site.tagline}</p>
+        <a class="btn btn--primary" style="margin-top:var(--s-5)" href={waLink('Halo Semut Merah, saya ingin bertanya tentang kegiatan outbound.')} data-label="footer">Chat WhatsApp</a>
+      </div>
+      <div>
+        <div class="t-label">Program</div>
+        <ul>{programs.map((p) => <li><a href={`/program/${p.id}`}>{p.data.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <div class="t-label">Lokasi</div>
+        <ul>{locations.map((l) => <li><a href={`/lokasi/${l.id}`}>{l.data.title}</a></li>)}</ul>
+        <div class="t-label" style="margin-top:var(--s-6)">Lainnya</div>
+        <ul><li><a href="/tentang">Tentang kami</a></li><li><a href="/faq">FAQ</a></li><li><a href="/artikel">Artikel</a></li></ul>
+      </div>
+      <div>
+        <div class="t-label">Kontak</div>
+        <ul>
+          <li><a href={waLink('Halo Semut Merah')} data-label="footer-nomor">WA {site.whatsappDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.address.locality}, {site.address.region}</li>
+        </ul>
+        <div class="t-label" style="margin-top:var(--s-6)">Media sosial</div>
+        <ul>
+          <li><a href={site.social.instagram} rel="me noopener" target="_blank">Instagram</a></li>
+          <li><a href={site.social.facebook} rel="me noopener" target="_blank">Facebook</a></li>
+          <li><a href={site.social.tiktok} rel="me noopener" target="_blank">TikTok</a></li>
+          <li><a href={site.social.youtube} rel="me noopener" target="_blank">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© {new Date().getFullYear()} {site.name}</span><span>Kemuning · Ngargoyoso · Tawangmangu</span></div>
+  </div>
+</footer>
