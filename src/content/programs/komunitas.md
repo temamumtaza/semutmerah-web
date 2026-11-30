@@ -1,7 +1,7 @@
 ---
 order: 3
 label: Komunitas & yayasan
-title: Outbound dan gathering untuk komunitas, majelis, dan yayasan.
+title: Outbound dan gathering untuk komunitas, majelis, dan yayasan
 seoTitle: Outbound Komunitas, Majelis & Yayasan di Karanganyar
 description: Outbound dan gathering untuk komunitas ibu-ibu, majelis taklim, alumni, dan yayasan di Kemuning dan Tawangmangu, Karanganyar. Rekreasi yang mempererat silaturahmi. Paket outbound dewasa Rp90.000 per orang termasuk sarapan dan makan siang.
 lede: Kegiatan rekreasi yang mempererat silaturahmi anggota komunitas, dengan acara yang bisa disesuaikan dengan nilai dan kebiasaan kelompok.

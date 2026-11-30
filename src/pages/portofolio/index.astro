@@ -29,7 +29,7 @@ const photos = [
     <div class="container">
       <Crumbs items={crumbs} />
       <div class="grid">
-        <div><div class="eyebrow" style="margin-top:var(--s-6)">Portofolio</div><h1 class="t-h1">Kegiatan yang sudah kami jalankan.</h1></div>
+        <div><div class="eyebrow" style="margin-top:var(--s-6)">Portofolio</div><h1 class="t-h1">Kegiatan yang sudah kami jalankan</h1></div>
         <p class="t-lede">Sekolah, madrasah, komunitas, keluarga besar, yayasan, dan perusahaan dari Karanganyar, Boyolali, Klaten, hingga Lamongan.</p>
       </div>
     </div>
@@ -60,11 +60,11 @@ const photos = [
   {published.length > 0 && (
     <section class="section">
       <div class="container">
-        <div class="sec-head reveal"><div><div class="eyebrow">Cerita kegiatan</div><h2 class="t-h2">Catatan per kegiatan.</h2></div></div>
+        <div class="sec-head reveal"><div><div class="eyebrow">Cerita kegiatan</div><h2 class="t-h2">Catatan per kegiatan</h2></div></div>
         <ol class="list-num">{published.map((p) => <li><a href={`/portofolio/${p.slug}`}><strong>{p.name}</strong>{segmentLabel[p.segment]}{p.date && ` · ${p.date}`}</a></li>)}</ol>
       </div>
     </section>
   )}
 
-  <Cta title="Jadikan kegiatan Anda berikutnya." />
+  <Cta title="Jadikan kegiatan Anda berikutnya" />
 </Base>

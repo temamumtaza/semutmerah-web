@@ -16,7 +16,6 @@ const nav = document.querySelector<HTMLElement>('.nav');
 const prog = document.querySelector<HTMLElement>('.read-progress');
 const article = document.querySelector<HTMLElement>('[data-progress]');
 let lastY = scrollY, ticking = false;
-const parallax = reduce ? [] : $$('.parallax');
 addEventListener('scroll', () => {
   if (ticking) return;
   ticking = true;
@@ -28,11 +27,6 @@ addEventListener('scroll', () => {
       const r = article.getBoundingClientRect();
       prog.style.setProperty('--p', String(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))));
     }
-    parallax.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      el.style.setProperty('--py', `${((r.top + r.height / 2 - innerHeight / 2) * -0.08).toFixed(1)}px`);
-    });
     ticking = false;
   });
 }, { passive: true });
@@ -44,7 +38,7 @@ const countIO = new IntersectionObserver((es) => es.forEach((e) => {
   const el = e.target as HTMLElement;
   const m = (el.textContent || '').match(/^(\D*)(\d+)(.*)$/);
   if (!m || reduce) return;
-  const [, pre, num, post] = m, end = +num, t0 = performance.now(), dur = 1200;
+  const [, pre, num, post] = m, end = +num, t0 = performance.now(), dur = 600;
   const step = (t: number) => {
     const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
     el.textContent = pre + v + post;

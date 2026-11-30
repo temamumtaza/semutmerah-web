@@ -51,7 +51,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.title, description: d.des
     <div class="container two-col">
       <div class="reveal">
         <div class="eyebrow">Pilihan &amp; tarif</div>
-        <h2 class="t-h2" style="margin-top:var(--s-4)">Pilihan paket.</h2>
+        <h2 class="t-h2" style="margin-top:var(--s-4)">Pilihan paket</h2>
         {d.note && <p class="note" style="margin-top:var(--s-5)">{d.note}</p>}
         {d.facts.length > 0 && <dl class="facts-list" style="margin-top:var(--s-6)">{d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
       </div>
@@ -60,7 +60,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.title, description: d.des
           <tbody>
             {d.tiers.map((t) => (
               <tr>
-                <td><span style="font-family:var(--font-display);font-weight:700;font-size:1.15rem">{t.name}</span>{t.detail && <small>{t.detail}</small>}</td>
+                <td><span style="font-family:var(--font-display);font-weight:600;font-size:1.15rem">{t.name}</span>{t.detail && <small>{t.detail}</small>}</td>
                 <td style="vertical-align:top">{t.was && <s style="color:var(--ink-500);font-weight:400;margin-right:6px">{rupiah(t.was)}</s>}{rupiah(t.price)}<small>/ {t.unit}</small></td>
               </tr>
             ))}
@@ -81,7 +81,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.title, description: d.des
   {d.faq.length > 0 && (
     <section class="section">
       <div class="container two-col">
-        <div class="reveal"><div class="eyebrow">Pertanyaan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Pertanyaan tentang {d.title}.</h2></div>
+        <div class="reveal"><div class="eyebrow">Pertanyaan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Pertanyaan tentang {d.title}</h2></div>
         <div class="reveal"><Faq items={d.faq} /></div>
       </div>
     </section>
@@ -89,7 +89,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.title, description: d.des
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <div class="sec-head reveal"><div><div class="eyebrow">Bisa digabung</div><h2 class="t-h2">Paket lainnya.</h2></div></div>
+      <div class="sec-head reveal"><div><div class="eyebrow">Bisa digabung</div><h2 class="t-h2">Paket lainnya</h2></div></div>
       <div class="rail acts" data-stagger>{others.map((a) => <ActivityCard entry={a} />)}</div>
       <div class="rail-dots" aria-hidden="true"></div>
     </div>

@@ -48,7 +48,7 @@ const waText = `Halo Semut Merah, saya ingin merencanakan kegiatan di ${d.title}
   {d.venues.length > 0 && (
     <section class="section block-sand">
       <div class="container">
-        <div class="sec-head reveal"><div><div class="eyebrow">Penginapan</div><h2 class="t-h2">Pilihan tempat menginap.</h2></div><p class="t-body">Tarif dan ketersediaan kami konfirmasi sesuai tanggal kegiatan dan jumlah peserta.</p></div>
+        <div class="sec-head reveal"><div><div class="eyebrow">Penginapan</div><h2 class="t-h2">Pilihan tempat menginap</h2></div><p class="t-body">Tarif dan ketersediaan kami konfirmasi sesuai tanggal kegiatan dan jumlah peserta.</p></div>
         <div class="two-col" style="gap:var(--s-6)">
           {d.venues.map((v) => (
             <article class="card-venue reveal">
@@ -65,10 +65,10 @@ const waText = `Halo Semut Merah, saya ingin merencanakan kegiatan di ${d.title}
 
   <section class="section">
     <div class="container">
-      <div class="sec-head reveal"><div><div class="eyebrow">Paket</div><h2 class="t-h2">Paket di {d.title}.</h2></div></div>
+      <div class="sec-head reveal"><div><div class="eyebrow">Paket</div><h2 class="t-h2">Paket di {d.title}</h2></div></div>
       <div class="rail acts" data-stagger>{acts.map((a, i) => <ActivityCard entry={a} index={i + 1} />)}</div>
       <div class="rail-dots" aria-hidden="true"></div>
     </div>
   </section>
-  <Cta waText={waText} title={`Rencanakan kegiatan di ${d.title}.`} />
+  <Cta waText={waText} title={`Rencanakan kegiatan di ${d.title}`} />
 </Base>

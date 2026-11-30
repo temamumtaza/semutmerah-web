@@ -1,7 +1,7 @@
 ---
 order: 4
 label: Perusahaan & lembaga
-title: Capacity building, team building, dan gathering karyawan.
+title: Capacity building, team building, dan gathering karyawan
 seoTitle: Capacity Building & Gathering Perusahaan di Tawangmangu, Kemuning
 description: Capacity building, team building, dan gathering karyawan untuk perusahaan dan lembaga di Tawangmangu dan Kemuning, Karanganyar. Program 1 hari atau menginap, dengan pilihan villa, hotel, jeep, dan river tubing.
 lede: Program untuk memperkuat kerja sama tim, dari satu hari kegiatan sampai gathering menginap dua malam lengkap dengan akomodasi dan aktivitas.

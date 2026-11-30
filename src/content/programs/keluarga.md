@@ -1,7 +1,7 @@
 ---
 order: 2
 label: Keluarga
-title: Family gathering untuk keluarga besar, orang tua, dan anak.
+title: Family gathering untuk keluarga besar, orang tua, dan anak
 seoTitle: Family Gathering & Outbound Keluarga di Kemuning, Tawangmangu
 description: Family gathering dan outbound keluarga di Kemuning dan Tawangmangu, Karanganyar. Untuk keluarga besar (trah), reuni keluarga, dan kegiatan orang tua–anak. Permainan lintas usia, jeep trip, river tubing. Paket Family Rp160.000 untuk 1 anak + 1 orang tua.
 lede: Acara keluarga yang melibatkan semua usia, dari anak-anak sampai kakek-nenek, dengan permainan yang membuat anggota keluarga saling mengenal lebih dekat.

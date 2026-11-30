@@ -50,7 +50,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.
 
   <section class="section">
     <div class="container two-col">
-      <div class="reveal"><div class="eyebrow">01 Untuk siapa</div><h2 class="t-h2" style="margin-top:var(--s-4)">Peserta yang kami layani.</h2></div>
+      <div class="reveal"><div class="eyebrow">01 Untuk siapa</div><h2 class="t-h2" style="margin-top:var(--s-4)">Peserta yang kami layani</h2></div>
       <ol class="list-num reveal">
         {d.audiences.map((a) => <li><div><strong>{a.name}</strong>{a.text}</div></li>)}
       </ol>
@@ -59,7 +59,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.
 
   <section class="section block-dark on-dark">
     <div class="container">
-      <div class="sec-head reveal"><div><div class="eyebrow">02 Tujuan kegiatan</div><h2 class="t-h2">Yang dibawa pulang peserta.</h2></div></div>
+      <div class="sec-head reveal"><div><div class="eyebrow">02 Tujuan kegiatan</div><h2 class="t-h2">Yang dibawa pulang peserta</h2></div></div>
       <div class="method reveal">
         {d.goals.map((g, i) => <article><div class="t-num">{String(i + 1).padStart(2, '0')}</div><h3 class="t-h3">{g.title}</h3><p class="t-small">{g.text}</p></article>)}
       </div>
@@ -70,7 +70,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.
     <div class="container two-col">
       <div class="reveal">
         <div class="eyebrow">03 Susunan acara</div>
-        <h2 class="t-h2" style="margin-top:var(--s-4)">{d.rundown.title}.</h2>
+        <h2 class="t-h2" style="margin-top:var(--s-4)">{d.rundown.title}</h2>
         <p class="t-body" style="margin-top:var(--s-4)">Contoh ini bisa diubah. Susunan final kami buat bersama panitia setelah tanggal, jumlah peserta, dan paket disepakati.</p>
       </div>
       <dl class="rundown reveal">
@@ -81,7 +81,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.
 
   <section class="section block-sand">
     <div class="container">
-      <div class="sec-head reveal"><div><div class="eyebrow">04 Paket yang cocok</div><h2 class="t-h2">Paket dan aktivitas untuk {d.label.toLowerCase()}.</h2></div><p class="t-body">Tarif dari pricelist 2026. Klik paket untuk melihat rincian dan isi paket.</p></div>
+      <div class="sec-head reveal"><div><div class="eyebrow">04 Paket yang cocok</div><h2 class="t-h2">Paket dan aktivitas untuk {d.label.toLowerCase()}</h2></div><p class="t-body">Tarif dari pricelist 2026. Klik paket untuk melihat rincian dan isi paket.</p></div>
       <div class="rail acts" data-stagger>{acts.map((a, i) => <ActivityCard entry={a} index={i + 1} />)}</div>
       <div class="rail-dots" aria-hidden="true"></div>
     </div>
@@ -92,7 +92,7 @@ const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.
   {d.faq.length > 0 && (
     <section class="section">
       <div class="container two-col">
-        <div class="reveal"><div class="eyebrow">05 Pertanyaan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Pertanyaan tentang program {d.label.toLowerCase()}.</h2></div>
+        <div class="reveal"><div class="eyebrow">05 Pertanyaan</div><h2 class="t-h2" style="margin-top:var(--s-4)">Pertanyaan tentang program {d.label.toLowerCase()}</h2></div>
         <div class="reveal"><Faq items={d.faq} /></div>
       </div>
     </section>
@@ -102,10 +102,10 @@ const schema = [breadcrumbs(crumbs), service({ name: d.seoTitle, description: d.
     <div class="container">
       <div class="t-label" style="margin-bottom:var(--s-4)">Program lain</div>
       <div class="list-num" style="counter-reset:none">
-        {others.map((o) => <a href={`/program/${o.id}`} style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:var(--rule-soft);font-family:var(--font-display);font-weight:700;font-size:1.3rem">{o.data.label}<span style="color:var(--red-500)">→</span></a>)}
+        {others.map((o) => <a href={`/program/${o.id}`} style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:var(--rule-soft);font-family:var(--font-display);font-weight:600;font-size:1.3rem">{o.data.label}<span style="color:var(--red-500)">→</span></a>)}
       </div>
     </div>
   </section>
 
-  <Cta waText={waText} title={`Rencanakan kegiatan ${d.label.toLowerCase()}.`} />
+  <Cta waText={waText} title={`Rencanakan kegiatan ${d.label.toLowerCase()}`} />
 </Base>

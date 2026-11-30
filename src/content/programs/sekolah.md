@@ -1,7 +1,7 @@
 ---
 order: 1
 label: Sekolah & madrasah
-title: Outbound edukatif untuk TK, SD, dan SMP.
+title: Outbound edukatif untuk TK, SD, dan SMP
 seoTitle: Outbound Sekolah TK, SD, SMP di Karanganyar (Kemuning & Tawangmangu)
 description: Program outbound edukatif untuk TK/RA/PAUD, SD/MI, dan SMP/MTs di Kemuning dan Tawangmangu, Karanganyar. Permainan sesuai usia, tujuan belajar yang jelas, bisa digabung river tubing dan jeep. Paket outbound anak Rp85.000 per siswa termasuk sarapan, makan siang, dan dokumentasi.
 lede: Kegiatan luar kelas yang dirancang sesuai usia siswa, dengan tujuan belajar yang jelas dan pendampingan sepanjang acara.
